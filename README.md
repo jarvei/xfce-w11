@@ -26,6 +26,8 @@ El icono `config/win11-start.svg` es propio (cuatro paneles azules).
 
 ## Contenido
 
+    PROMPT.md                     prompt autocontenido para recrear este escritorio en
+                                  cualquier Debian con XFCE (material, valores, verificación)
     config/xfce4-panel.xml        canal xfce4-panel completo (panel, plugins, whisker)
     config/xfce4-desktop.xml      canal xfce4-desktop (fondo solido #0e0e10)
     config/docklike-14.rc         fijados e indicador de docklike (plugin 14)
@@ -43,6 +45,9 @@ El icono `config/win11-start.svg` es propio (cuatro paneles azules).
 
 Requiere XFCE 4.20 con whiskermenu, systray, xkb y pulseaudio (estandar en Debian 13).
 Hace copia `*.bak-<fecha>` de `~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-{panel,desktop}.xml`.
+
+En otro Debian con XFCE: copiar el repo a la maquina y seguir `PROMPT.md` (mismos pasos,
+mas comprobaciones de paquetes, monitor y ajuste de resolucion).
 
 ## Revertir
 
