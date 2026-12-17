@@ -1,0 +1,10 @@
+[user]
+pinned=vivaldi-stable;firefox-esr;thunar;com.mitchellh.ghostty;org.telegram.desktop._4a60e51ec1f5c579853cc23414beea6b;
+indicatorStyle=0
+inactiveIndicatorStyle=1
+indicatorOrientation=0
+indicatorColor=rgb(28,113,216)
+inactiveColor=rgb(154,153,150)
+showWindowCount=true
+showPreviews=true
+keyComboActive=true

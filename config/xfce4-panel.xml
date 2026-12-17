@@ -1,0 +1,390 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <value type="int" value="2"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=8;x=534;y=749"/>
+      <property name="length" type="double" value="78.400000000000006"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="36"/>
+      <property name="size" type="uint" value="44"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="44"/>
+        <value type="int" value="43"/>
+        <value type="int" value="41"/>
+        <value type="int" value="40"/>
+        <value type="int" value="47"/>
+        <value type="int" value="46"/>
+        <value type="int" value="39"/>
+        <value type="int" value="2"/>
+        <value type="int" value="42"/>
+        <value type="int" value="38"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="37"/>
+        <value type="int" value="10"/>
+        <value type="int" value="12"/>
+        <value type="int" value="9"/>
+        <value type="int" value="13"/>
+        <value type="int" value="11"/>
+        <value type="int" value="25"/>
+        <value type="int" value="26"/>
+        <value type="int" value="29"/>
+        <value type="int" value="30"/>
+        <value type="int" value="28"/>
+        <value type="int" value="5"/>
+        <value type="int" value="33"/>
+        <value type="int" value="48"/>
+        <value type="int" value="49"/>
+        <value type="int" value="34"/>
+        <value type="int" value="32"/>
+        <value type="int" value="52"/>
+        <value type="int" value="51"/>
+        <value type="int" value="31"/>
+        <value type="int" value="50"/>
+        <value type="int" value="27"/>
+        <value type="int" value="36"/>
+        <value type="int" value="24"/>
+        <value type="int" value="3"/>
+        <value type="int" value="15"/>
+        <value type="int" value="14"/>
+        <value type="int" value="18"/>
+        <value type="int" value="35"/>
+      </property>
+      <property name="autohide-behavior" type="uint" value="0"/>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0.93000000000000005"/>
+      </property>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="enable-struts" type="bool" value="true"/>
+      <property name="nrows" type="uint" value="1"/>
+    </property>
+    <property name="panel-2" type="empty">
+      <property name="position" type="string" value="p=4;x=1217;y=749"/>
+      <property name="length" type="double" value="21.742313323572475"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="44"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="4"/>
+        <value type="int" value="1"/>
+        <value type="int" value="6"/>
+        <value type="int" value="16"/>
+        <value type="int" value="17"/>
+        <value type="int" value="19"/>
+        <value type="int" value="20"/>
+        <value type="int" value="21"/>
+        <value type="int" value="22"/>
+        <value type="int" value="23"/>
+      </property>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0.93000000000000005"/>
+      </property>
+      <property name="icon-size" type="uint" value="18"/>
+      <property name="length-adjust" type="bool" value="true"/>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="systray">
+      <property name="hide-new-items" type="bool" value="false"/>
+      <property name="menu-is-primary" type="bool" value="false"/>
+      <property name="single-row" type="bool" value="true"/>
+      <property name="square-icons" type="bool" value="false"/>
+      <property name="symbolic-icons" type="bool" value="false"/>
+      <property name="known-legacy-items" type="array">
+        <value type="string" value="la conexión de red cableada «conexión cableada 1» está activa"/>
+      </property>
+      <property name="known-items" type="array">
+        <value type="string" value="blueman"/>
+        <value type="string" value="hex"/>
+      </property>
+    </property>
+    <property name="plugin-2" type="string" value="separator">
+      <property name="grouping" type="uint" value="1"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-3" type="string" value="whiskermenu">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+      <property name="button-icon" type="string" value="/home/usuario/.local/share/icons/win11-start.svg"/>
+      <property name="button-title" type="string" value="Inicio"/>
+      <property name="button-single-row" type="bool" value="false"/>
+      <property name="show-button-title" type="bool" value="false"/>
+      <property name="show-button-icon" type="bool" value="true"/>
+      <property name="launcher-show-name" type="bool" value="true"/>
+      <property name="launcher-show-description" type="bool" value="false"/>
+      <property name="launcher-show-tooltip" type="bool" value="true"/>
+      <property name="launcher-icon-size" type="int" value="2"/>
+      <property name="category-show-name" type="bool" value="true"/>
+      <property name="category-icon-size" type="int" value="1"/>
+      <property name="sort-categories" type="bool" value="true"/>
+      <property name="hover-switch-category" type="bool" value="true"/>
+      <property name="default-category" type="int" value="2"/>
+      <property name="recent-items-max" type="int" value="10"/>
+      <property name="favorites-in-recent" type="bool" value="true"/>
+      <property name="menu-width" type="int" value="480"/>
+      <property name="menu-height" type="int" value="520"/>
+      <property name="favorites" type="array">
+        <value type="string" value="vivaldi-stable.desktop"/>
+        <value type="string" value="firefox-esr.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="com.mitchellh.ghostty.desktop"/>
+        <value type="string" value="org.telegram.desktop._4a60e51ec1f5c579853cc23414beea6b.desktop"/>
+        <value type="string" value="xfce-settings-manager.desktop"/>
+      </property>
+      <property name="position-search-alternate" type="bool" value="true"/>
+      <property name="position-categories-alternate" type="bool" value="true"/>
+      <property name="menu-opacity" type="int" value="0"/>
+      <property name="recent" type="array">
+      </property>
+    </property>
+    <property name="plugin-5" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-6" type="string" value="separator">
+      <property name="square-icons" type="bool" value="true"/>
+      <property name="known-legacy-items" type="array">
+        <value type="string" value="sin conexión de red"/>
+        <value type="string" value="solicitando una dirección de red cableada para «conexión cableada 1»…"/>
+        <value type="string" value="la conexión de red cableada «conexión cableada 1» está activa"/>
+        <value type="string" value="la conexión de red inalámbrica a «wlan_fff» está activa: wlan_fff (88%)"/>
+        <value type="string" value="la conexión de red inalámbrica a «wlan_fff» está activa: wlan_fff (86%)"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (83%)"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (85%)"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (94%)"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (71%)"/>
+        <value type="string" value="polkit-mate-authentication-agent-1"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (89%)"/>
+        <value type="string" value="la conexión de banda ancha móvil «simyo predeterminado» está activa: (70%)"/>
+        <value type="string" value="blueman"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (96%)"/>
+        <value type="string" value="miniaplicación gestor de la red"/>
+        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (87%)"/>
+      </property>
+      <property name="known-items" type="array">
+        <value type="string" value="hex"/>
+        <value type="string" value="vlc"/>
+        <value type="string" value="modem-manager-gui"/>
+        <value type="string" value="TelegramDesktop"/>
+        <value type="string" value="blueman"/>
+      </property>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-7" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-8" type="string" value="separator">
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="digital-time-font" type="string" value="Sans 16"/>
+      <property name="mode" type="uint" value="2"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-9" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-10" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-11" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-13" type="string" value="separator">
+      <property name="items" type="array">
+        <value type="string" value="17824891331.desktop"/>
+      </property>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-14" type="string" value="docklike">
+      <property name="items" type="array">
+        <value type="string" value="17824891332.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-19" type="string" value="separator">
+      <property name="items" type="array">
+        <value type="string" value="17824895934.desktop"/>
+      </property>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-21" type="string" value="separator">
+      <property name="items" type="array">
+        <value type="string" value="17824897106.desktop"/>
+      </property>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-12" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-15" type="string" value="separator">
+      <property name="expand" type="bool" value="false"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-17" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-20" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="known-players" type="string" value="Chrome"/>
+    </property>
+    <property name="plugin-22" type="string" value="clock">
+      <property name="digital-layout" type="int" value="3"/>
+      <property name="digital-time-format" type="string" value="%H:%M"/>
+      <property name="digital-date-format" type="string" value="%d/%m/%Y"/>
+      <property name="digital-time-font" type="string" value="Sans Bold 16"/>
+      <property name="digital-date-font" type="string" value="Sans 8"/>
+    </property>
+    <property name="plugin-23" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-24" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-25" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-26" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-27" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-28" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-29" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-30" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-31" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-32" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-33" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-34" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-35" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-36" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-37" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-38" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-39" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-40" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-41" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-42" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-43" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-44" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-46" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-47" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-48" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-49" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-50" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-51" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-52" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-54" type="string" value="weather">
+      <property name="cache-max-age" type="int" value="172800"/>
+      <property name="forecast" type="empty">
+        <property name="days" type="int" value="5"/>
+        <property name="layout" type="int" value="1"/>
+      </property>
+      <property name="location" type="empty">
+        <property name="latitude" type="string" value="30.044388"/>
+        <property name="longitude" type="string" value="31.235726"/>
+        <property name="name" type="string" value="القاهرة, مصر"/>
+      </property>
+      <property name="msl" type="int" value="22"/>
+      <property name="offset" type="string" value="+00:00"/>
+      <property name="power-saving" type="bool" value="true"/>
+      <property name="round" type="bool" value="true"/>
+      <property name="scrollbox" type="empty">
+        <property name="animate" type="bool" value="true"/>
+        <property name="color" type="string" value="rgba(0,0,0,0)"/>
+        <property name="lines" type="int" value="1"/>
+        <property name="show" type="bool" value="true"/>
+        <property name="use-color" type="bool" value="false"/>
+      </property>
+      <property name="single-row" type="bool" value="true"/>
+      <property name="theme-dir" type="string" value="/usr/share/xfce4/weather/icons/liquid"/>
+      <property name="timezone" type="string" value="القاهرة, مصر"/>
+      <property name="tooltip-style" type="int" value="1"/>
+      <property name="units" type="empty">
+        <property name="altitude" type="int" value="0"/>
+        <property name="apparent-temperature" type="int" value="2"/>
+        <property name="precipitation" type="int" value="0"/>
+        <property name="pressure" type="int" value="0"/>
+        <property name="temperature" type="int" value="0"/>
+        <property name="windspeed" type="int" value="0"/>
+      </property>
+    </property>
+    <property name="plugin-16" type="string" value="xkb">
+      <property name="display-name" type="int" value="1"/>
+      <property name="display-type" type="int" value="2"/>
+    </property>
+    <property name="plugin-18" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17975234581.desktop"/>
+      </property>
+    </property>
+  </property>
+  <property name="clipman" type="empty">
+    <property name="tweaks" type="empty">
+      <property name="never-confirm-history-clear" type="bool" value="false"/>
+    </property>
+  </property>
+</channel>
