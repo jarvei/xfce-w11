@@ -1,0 +1,14 @@
+La licencia MIT cubre los scripts, la configuracion, la documentacion y el icono
+`config/win11-start.svg` (dibujado para este repo).
+
+NO cubre, y se rige por sus propias licencias:
+
+- `xfce4-docklike-plugin` (nsz32/docklike-plugin), GPL-3.0. Este repo NO
+  redistribuye su binario: `scripts/docklike-sin-root.sh` descarga el `.deb` del
+  repositorio de la Debian instalada y, si ya viene por apt, se usa el del sistema.
+- `xfce4-whiskermenu-plugin`, `xfce4-pulseaudio-plugin`, `xfce4-screenshooter` y
+  el resto de XFCE: paquetes del sistema con sus licencias.
+- `profiles/windows11-1366/config.txt`: perfil publicado por la comunidad de
+  xfce4-panel-profiles para Windows 11 (ver README/PROMPT).
+- Windows 11 y su diseno son propiedad de Microsoft. Este repo no incluye
+  binarios, fuentes ni fondos de Microsoft y no esta afiliado a Microsoft.

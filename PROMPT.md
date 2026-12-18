@@ -2,7 +2,7 @@
 
 Eres un agente en una máquina Debian con sesión gráfica XFCE (X11). Tarea: dejar el
 escritorio con una barra inferior tipo Windows 11 (grupo de iconos centrado, bandeja y
-reloj a la derecha, escritorio sólido casi negro) usando el material de este repo.
+reloj a la derecha, escritorio sólido negro) usando el material de este repo.
 Trabaja en el equipo real, aplica con `xfconf-query` en vivo y verifica con capturas.
 No preguntes lo obvio; si falta un paquete, da el comando `apt` y sigue con lo demás.
 
@@ -27,11 +27,18 @@ No preguntes lo obvio; si falta un paquete, da el comando `apt` y sigue con lo d
     config/docklike-gtk.css       CSS de docklike: padding de botones (paso 44 px)
     config/whisker-gtk.css        CSS del botón Whisker: padding (paso 44 px)
     config/win11-start.svg        icono del botón de inicio
-    vendor/docklike/              docklike.desktop + libdocklike.so (0.4.3-1+b1, Debian trixie)
     profiles/windows11-1366/      config.txt del perfil publicado original (base)
-    scripts/install.sh            instalador completo (backups + copias + xfconf + panel -r)
-    scripts/xfconf_import.py      vuelca un XML de canal con xfconf-query
+    scripts/install.sh            instalador (--check, --dry-run, backup completo + .bak)
+    scripts/desinstalar.sh        restaura la última copia o deja el panel por defecto
+    scripts/verificar.sh          comprueba xfconf y MIDE la barra en una captura
+    scripts/docklike-sin-root.sh  instala docklike en ~/.local desde el .deb de apt
+    scripts/_comun.sh             funciones compartidas por los scripts
+    scripts/xfconf_import.py      vuelca un XML de canal con xfconf-query (--dry-run)
     scripts/apply_panel_profile.py  convierte un config.txt de xfce4-panel-profiles
+    docs/TRAMPAS.md               trampas conocidas y cómo se resuelven
+    docs/REVERTIR.md              restaurar copia, panel por defecto y .bak
+    docs/MEDIDAS.md               medidas reales de la barra
+    LICENSE / NOTICE              MIT para scripts/docs; créditos de terceros
 
 El XML trae rutas `/home/usuario/...`; `xfconf_import.py` las sustituye por el `$HOME`
 real al aplicar.
@@ -49,18 +56,18 @@ Paquetes que falten (los instala el operador, o el agente si tiene sudo):
 
     sudo apt install xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin xfce4-docklike-plugin
 
-Si `xfce4-docklike-plugin` no está en los repos de esa Debian: instalar el de `vendor/`
-a nivel usuario (sin sudo). La ruta de librerías usa el multiarch del sistema
-(`dpkg-architecture -qDEB_HOST_MULTIARCH`, p.ej. `x86_64-linux-gnu`):
+Si `xfce4-docklike-plugin` no está en los repos de esa Debian, o no se puede usar sudo,
+instalarlo a nivel usuario (sin root) con el `.deb` de la suite instalada:
 
-    mkdir -p ~/.local/share/xfce4/panel/plugins \
-             ~/.local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/xfce4/panel/plugins
-    cp vendor/docklike/docklike.desktop ~/.local/share/xfce4/panel/plugins/
-    cp vendor/docklike/libdocklike.so ~/.local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/xfce4/panel/plugins/
-    ldd ~/.local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/xfce4/panel/plugins/libdocklike.so | grep 'not found'   # debe salir vacío
+    ./scripts/docklike-sin-root.sh            # baja el .deb de apt, extrae y comprueba ldd
+    ./scripts/docklike-sin-root.sh --simular  # enseña lo que haría
+    ./scripts/docklike-sin-root.sh --deb /ruta/xfce4-docklike-plugin_*.deb
 
-Ojo: el `.so` de vendor está compilado para x86_64 y libxfce4windowing >= 4.19
-(XFCE 4.20 / Debian 13). En Debian 12 u otra arquitectura usa el paquete de su repo.
+El repo NO vendoriza `libdocklike.so` (ataba el repo a una versión/arquitectura de
+Debian). El script detecta el multiarch dentro del `.deb`, instala en
+`~/.local/share/xfce4/panel/plugins/docklike.desktop` y
+`~/.local/lib/<multiarch>/xfce4/panel/plugins/libdocklike.so`, y comprueba `ldd`. Si el
+paquete del sistema ya está instalado por apt, no hace falta copia de usuario.
 
 ## 2. Backup
 
@@ -68,18 +75,24 @@ Ojo: el `.so` de vendor está compilado para x86_64 y libxfce4windowing >= 4.19
     cp -a $CFG/xfce4-panel.xml $CFG/xfce4-panel.xml.bak-$(date +%Y%m%d-%H%M%S)
     cp -a $CFG/xfce4-desktop.xml $CFG/xfce4-desktop.xml.bak-$(date +%Y%m%d-%H%M%S)
 
+`install.sh` además guarda una copia completa previa de `.config/xfce4`,
+`.config/xfce4-docklike-plugin` y `.config/gtk-3.0` en
+`~/.cache/xfce-w11/escritorio-antes-<fecha>.tar.gz` (restaurable con
+`./scripts/desinstalar.sh`; ver `docs/REVERTIR.md`).
+
 ## 3. Aplicar
 
-Camino corto: `bash scripts/install.sh` (hace backup, copia docklike/icono/rc/CSS,
-importa los dos canales con `xfconf_import.py` y ejecuta `xfce4-panel -r`).
+Camino corto: `./scripts/install.sh --check` y `./scripts/install.sh` (hace backup
+completo + `.bak`, instala docklike/icono/rc/CSS, importa los dos canales con
+`xfconf_import.py` y ejecuta `xfce4-panel -r`). Con `--dry-run` no toca nada.
 
 Pasos manuales equivalentes (si se prefiere):
 
+    ./scripts/docklike-sin-root.sh
     install -Dm644 config/win11-start.svg ~/.local/share/icons/win11-start.svg
     install -Dm644 config/docklike-14.rc ~/.config/xfce4/panel/docklike-14.rc
     install -Dm644 config/docklike-gtk.css ~/.config/xfce4-docklike-plugin/gtk.css
     install -Dm644 config/whisker-gtk.css ~/.config/gtk-3.0/gtk.css
-    # docklike de vendor/ o del paquete apt (ver punto 1)
     python3 scripts/xfconf_import.py xfce4-panel config/xfce4-panel.xml
     python3 scripts/xfconf_import.py xfce4-desktop config/xfce4-desktop.xml
     xfce4-panel -r
@@ -97,23 +110,26 @@ de importar o crea las claves equivalentes:
 
 Panel (`xfce4-panel`):
 - `/panels` = [1, 2]; `/panels/dark-mode` = true.
-- panel-1 (izquierda+centro): `position 'p=8;x=534;y=749'` (SW abajo-izq), `length 78.4`
+- panel-1 (fondo de toda la barra): `position 'p=8;x=534;y=749'` (SW abajo-izq), `length 100`
   (%), `length-adjust true`, `size 44`, `icon-size 26`, `mode 0`, `position-locked true`,
   `background-style 1`, `background-rgba [0.12549019607843137 x3, 1]` (= `#202020` opaco),
   `autohide-behavior 0`, `nrows 1`.
-  `plugin-ids`: 35 separators fijos (`style 0`) de relleno, `24` sep expand, `3` whiskermenu,
-  `14` docklike, `35` sep expand. Sin separador `15` entre whiskermenu y docklike (sus 6 px
-  rompían el paso de 44 px); MATE Terminal va dentro de docklike (`pinned`), sin lanzador 18.
-- panel-2 (derecha): `position 'p=4;x=1217;y=749'` (SE abajo-der), `length 21.742313323572475`,
-  `size 44`, `icon-size 18`, `length-adjust true`, `position-locked true`,
-  `background-style 1`, `background-rgba [0.12549019607843137 x3, 1]`.
-  `plugin-ids`: 4 sep, **1 systray**, **20 pulseaudio**, 21 sep, **22 clock**, 23 sep.
+  `plugin-ids`: `24` sep expand, `3` whiskermenu, `14` docklike, `35` sep expand. Solo 4
+  plugins: los dos separadores expand centran el grupo en la pantalla entera. Sin
+  separadores fijos de relleno (el perfil publicado traía ~33); MATE Terminal va dentro de
+  docklike (`pinned`), sin lanzador 18.
+- panel-2 (derecha, superpuesto a panel-1): `position 'p=4;x=1217;y=749'` (SE abajo-der),
+  `length 21.742313323572475`, `size 44`, `icon-size 18`, `length-adjust true`,
+  `position-locked true`, `background-style 1`, `background-rgba
+  [0.12549019607843137 x3, 1]` (mismo `#202020` opaco; tapa la parte derecha de panel-1).
+  `plugin-ids`: 4 sep expand, **1 systray**, **20 pulseaudio**, 21 sep, **22 clock**, 23 sep.
   Sin plugin 16 xkb (indicador de idioma eliminado). Sin separadores 6/17/19: eran
   3 x 8 = 24 px de hueco entre bluetooth y el altavoz (ahora quedan ~19 px, como en la
   captura de Windows; entre altavoz y reloj quedan ~26 px).
-- El truco del centrado: dos `separator` con `expand=true` alrededor del grupo
-  (24 antes de whisker, 35 tras docklike); el resto de seps con `style=0` son relleno fijo
-  heredado del perfil publicado. El centro del grupo queda en `(ancho_panel1 + relleno)/2`.
+- Centrado y ligereza: panel-1 ocupa el 100 % y el grupo queda centrado en la pantalla con
+  solo dos `separator expand` (24 y 35). panel-2 se superpone a la derecha (mismo color
+  opaco) y aporta la bandeja/reloj. Así no hacen falta los ~35 separadores fijos de relleno
+  del perfil publicado: 10 plugins en total (antes 45) y XML de ~6,5 KB (antes ~16 KB).
 
 Plugins (`/plugins/plugin-<id>/...`):
 - **1 systray**: `single-row true`, `hide-new-items false`, `square-icons false`,
@@ -142,14 +158,15 @@ Plugins (`/plugins/plugin-<id>/...`):
 - **CSS de los lanzadores (iconos de 24 px y paso de 44 px)**:
   - `~/.config/xfce4-docklike-plugin/gtk.css` (ojo: cuelga de `~/.config`, no de
     `~/.config/xfce4`; docklike lo busca con `xfce_resource_lookup(XFCE_RESOURCE_CONFIG,
-    "xfce4-docklike-plugin/gtk.css")`). Regla:
-    `#docklike-plugin button.group { padding-left: 8px; padding-right: 8px;
+    "xfce4-docklike-plugin/gtk.css")`). Regla (con `border: 0` para que el tema GTK no
+    añada borde ni cambie el paso):
+    `#docklike-plugin button.group { border: 0; padding-left: 8px; padding-right: 8px;
     padding-top: 0; padding-bottom: 0; margin: 0; min-width: 0; min-height: 0; }`.
     Cada botón mide 24 + 8 + 8 = 40 px y el box de docklike añade `mPanelSize/10 = 4` px de
     separación entre botones -> centros cada 44 px.
-  - `~/.config/gtk-3.0/gtk.css`: `#whiskermenu-button { padding-left: 11px;
-    padding-right: 11px; min-width: 0; }`. El icono del botón Whisker usa
-    `panel-1/icon-size` (26 -> 24 px visuales del SVG); con este padding el botón mide
+  - `~/.config/gtk-3.0/gtk.css`: `#whiskermenu-button { border: 0;
+    padding-left: 11px; padding-right: 11px; min-width: 0; }`. El icono del botón Whisker
+    usa `panel-1/icon-size` (26 -> 24 px visuales del SVG); con este padding el botón mide
     48 px y el centro del logo queda a 44 px del primer icono de docklike.
 - **20 pulseaudio**: `enable-keyboard-shortcuts true`. El micrófono rojo es el indicador de
   grabación activa (`pactl list short source-outputs`); es normal.
@@ -172,11 +189,9 @@ Iconos del escritorio: ocultos los cuatro iconos especiales (`Sistema de archivo
 
 ## 5. Ajustes según la máquina
 
-- **Resolución distinta de 1360x768**: la geometría es en porcentajes (78.4 % + 21.7423 %
-  = 100.14 %, solapa ~0.14 % ≈ 2 px, así no hay corte de 1 px entre paneles). El grupo
-  central se coloca con relleno fijo + expand: medir en captura su centro `c` y el centro
-  de pantalla `W/2`; corregir `panel-1/length` en `+2*(W/2 - c)/W*100` (cambia el centro del
-  grupo la mitad de ese delta). Si sobra sitio a la derecha, no tocar panel-2.
+- **Resolución distinta de 1360x768**: panel-1 sigue al 100 % y el grupo se centra solo.
+  panel-2 va en porcentaje (21.7423 %): si la bandeja/reloj no caben con fuentes más
+  grandes, subir ese porcentaje; el fondo es opaco del mismo color y no hay costura.
 - **Apps que no existan** (vivaldi, ghostty, telegram, firefox-esr, mate-terminal): quitar
   su `.desktop` de `favorites` (whisker) y de `pinned` (docklike rc) y sustituir por las
   instaladas. Para comprobar que un icono existe:
@@ -188,6 +203,12 @@ Iconos del escritorio: ocultos los cuatro iconos especiales (`Sistema de archivo
 
 ## 6. Verificación (obligatoria)
 
+    ./scripts/verificar.sh
+    # lee xfconf, captura la barra en ~/.cache/xfce-w11/ y MIDE iconos y paso:
+    # espera barra #202020, fondo #000000, paso 44,0 px y alturas <= 26 px.
+
+Comprobación manual equivalente:
+
     pgrep -a -f wrapper-2.0 | sed 's/.*plugins\///' | cut -c1-60
     # deben verse: whiskermenu, docklike, systray, pulseaudio (y los que haya)
 
@@ -196,10 +217,10 @@ Iconos del escritorio: ocultos los cuatro iconos especiales (`Sistema de archivo
     #  capturar, y xdotool windowactivate <id>; NO clicar a ciegas en la barra)
 
 Comprobar en la captura: barra inferior de 44 px (y=724..767 en 768 de alto) de color
-`#202020` (rgb 32,32,32), fondo `#000000` (0,0,0), iconos centrales de 24 px con centros
-cada 44 px y grupo a ±10 px del centro, iconos derecha ~18 px en una fila, reloj `HH:MM`
-24 h grande y sin fecha, sin icono de widget en el extremo izquierdo. El panel-1 y el panel-2
-se ven como una sola barra continua (sin línea vertical en el corte).
+`#202020` (rgb 32,32,32), fondo `#000000` (0,0,0) en xfconf, iconos centrales de 24 px con
+centros cada 44 px y grupo a ±10 px del centro, iconos derecha ~18 px en una fila, reloj
+`HH:MM` 24 h grande y sin fecha, sin icono de widget en el extremo izquierdo. El panel-1 y
+el panel-2 se ven como una sola barra continua (sin línea vertical en el corte).
 Comprobar persistencia:
 
     xfconf-query -c xfce4-panel -p /panels/panel-1/size          # 44
@@ -211,17 +232,21 @@ Comprobar persistencia:
 
 ## 7. Problemas conocidos
 
+- Un tema GTK con borde en los botones (p. ej. Adwaita-dark) suma 2 px por botón y el paso
+  pasa a 46 px; por eso los CSS llevan `border: 0`. `verificar.sh` lo detecta.
 - El plugin `xkb` (id 16) ya no forma parte de la barra (se eliminó a petición del
   operador). No recrearlo; si aparece, borrar el 16 de `panel-2/plugin-ids` y
   `/plugins/plugin-16`.
 - Con `systray/single-row=false` y barra de 44 px los iconos se parten en dos filas: dejar
-  `single-row=true`.
+  `single-row=true`. Con `square-icons=true` se separan demasiado.
 - Los iconos XEmbed (p. ej. nm-applet) y SNI (hex, blueman) tardan 2-4 s en reregistrarse
   tras `xfce4-panel -r`; esperar antes de capturar.
 - Si se usó el fondo del perfil publicado original: no incluirlo; el operador quiere color
   sólido.
-- Reversión: copiar `xfce4-panel.xml.bak-<fecha>` y `xfce4-desktop.xml.bak-<fecha>` sobre
-  los `.xml` en `~/.config/xfce4/xfconf/xfce-perchannel-xml/` y `xfce4-panel -r`.
+- Reversión: `./scripts/desinstalar.sh` restaura la última copia completa;
+  `./scripts/desinstalar.sh --panel` deja el panel por defecto. También sirven las copias
+  `.bak-<fecha>` de los XML y `xfce4-panel -r` (ver `docs/REVERTIR.md`).
+- Más trampas y detalles: `docs/TRAMPAS.md` y `docs/MEDIDAS.md`.
 
 ## 8. Origen
 
@@ -229,4 +254,5 @@ Base: perfil `xfce4-panel-profiles` "Windows 11" publicado en Reddit r/xfce `wc7
 (espejo en foro Zorin, hilo 51780; `profiles/windows11-1366/config.txt`), adaptado al
 host original (mini, 1360x768): sin widget del tiempo ni power-manager, barra 44 px
 `#202020`, iconos 24 px con paso 44 px (26/18 en panel), reloj solo hora Sans Bold 16,
-fondo sólido `#000000`, panel-1 al 78.4 %.
+fondo sólido `#000000`, panel-1 al 100 % con 4 plugins y panel-2 superpuesto al 21.7423 %
+(10 plugins activos en total).
