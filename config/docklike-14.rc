@@ -1,5 +1,7 @@
 [user]
-pinned=vivaldi-stable;firefox-esr;thunar;com.mitchellh.ghostty;org.telegram.desktop._4a60e51ec1f5c579853cc23414beea6b;
+pinned=vivaldi-stable;firefox-esr;thunar;com.mitchellh.ghostty;org.telegram.desktop._4a60e51ec1f5c579853cc23414beea6b;mate-terminal;
+forceIconSize=true
+iconSize=24
 indicatorStyle=0
 inactiveIndicatorStyle=1
 indicatorOrientation=0

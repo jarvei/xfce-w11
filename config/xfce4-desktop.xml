@@ -36,9 +36,9 @@
       <property name="monitorHDMI-A-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="rgba1" type="array">
-            <value type="double" value="0.054899999999999997"/>
-            <value type="double" value="0.054899999999999997"/>
-            <value type="double" value="0.06275"/>
+            <value type="double" value="0"/>
+            <value type="double" value="0"/>
+            <value type="double" value="0"/>
             <value type="double" value="1"/>
           </property>
           <property name="backdrop-cycle-enable" type="bool" value="false"/>
@@ -53,5 +53,13 @@
   <property name="last" type="empty">
     <property name="window-width" type="int" value="785"/>
     <property name="window-height" type="int" value="569"/>
+  </property>
+  <property name="desktop-icons" type="empty">
+    <property name="file-icons" type="empty">
+      <property name="show-filesystem" type="bool" value="false"/>
+      <property name="show-removable" type="bool" value="false"/>
+      <property name="show-trash" type="bool" value="false"/>
+      <property name="show-home" type="bool" value="false"/>
+    </property>
   </property>
 </channel>

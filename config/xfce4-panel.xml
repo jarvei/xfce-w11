@@ -10,7 +10,7 @@
       <property name="position" type="string" value="p=8;x=534;y=749"/>
       <property name="length" type="double" value="78.400000000000006"/>
       <property name="position-locked" type="bool" value="true"/>
-      <property name="icon-size" type="uint" value="36"/>
+      <property name="icon-size" type="uint" value="26"/>
       <property name="size" type="uint" value="44"/>
       <property name="plugin-ids" type="array">
         <value type="int" value="44"/>
@@ -50,19 +50,17 @@
         <value type="int" value="36"/>
         <value type="int" value="24"/>
         <value type="int" value="3"/>
-        <value type="int" value="15"/>
         <value type="int" value="14"/>
-        <value type="int" value="18"/>
         <value type="int" value="35"/>
       </property>
       <property name="autohide-behavior" type="uint" value="0"/>
       <property name="length-adjust" type="bool" value="true"/>
       <property name="mode" type="uint" value="0"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0"/>
-        <value type="double" value="0"/>
-        <value type="double" value="0"/>
-        <value type="double" value="0.93000000000000005"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="1"/>
       </property>
       <property name="background-style" type="uint" value="1"/>
       <property name="enable-struts" type="bool" value="true"/>
@@ -76,10 +74,6 @@
       <property name="plugin-ids" type="array">
         <value type="int" value="4"/>
         <value type="int" value="1"/>
-        <value type="int" value="6"/>
-        <value type="int" value="16"/>
-        <value type="int" value="17"/>
-        <value type="int" value="19"/>
         <value type="int" value="20"/>
         <value type="int" value="21"/>
         <value type="int" value="22"/>
@@ -87,10 +81,10 @@
       </property>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0"/>
-        <value type="double" value="0"/>
-        <value type="double" value="0"/>
-        <value type="double" value="0.93000000000000005"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="0.12549019607843137"/>
+        <value type="double" value="1"/>
       </property>
       <property name="icon-size" type="uint" value="18"/>
       <property name="length-adjust" type="bool" value="true"/>
@@ -104,9 +98,11 @@
       <property name="square-icons" type="bool" value="false"/>
       <property name="symbolic-icons" type="bool" value="false"/>
       <property name="known-legacy-items" type="array">
+        <value type="string" value="telegramdesktop"/>
         <value type="string" value="la conexión de red cableada «conexión cableada 1» está activa"/>
       </property>
       <property name="known-items" type="array">
+        <value type="string" value="TelegramDesktop"/>
         <value type="string" value="blueman"/>
         <value type="string" value="hex"/>
       </property>
@@ -153,35 +149,6 @@
     <property name="plugin-5" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
     </property>
-    <property name="plugin-6" type="string" value="separator">
-      <property name="square-icons" type="bool" value="true"/>
-      <property name="known-legacy-items" type="array">
-        <value type="string" value="sin conexión de red"/>
-        <value type="string" value="solicitando una dirección de red cableada para «conexión cableada 1»…"/>
-        <value type="string" value="la conexión de red cableada «conexión cableada 1» está activa"/>
-        <value type="string" value="la conexión de red inalámbrica a «wlan_fff» está activa: wlan_fff (88%)"/>
-        <value type="string" value="la conexión de red inalámbrica a «wlan_fff» está activa: wlan_fff (86%)"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (83%)"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (85%)"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (94%)"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (71%)"/>
-        <value type="string" value="polkit-mate-authentication-agent-1"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (89%)"/>
-        <value type="string" value="la conexión de banda ancha móvil «simyo predeterminado» está activa: (70%)"/>
-        <value type="string" value="blueman"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (96%)"/>
-        <value type="string" value="miniaplicación gestor de la red"/>
-        <value type="string" value="la conexión de red inalámbrica a «penny» está activa: penny (87%)"/>
-      </property>
-      <property name="known-items" type="array">
-        <value type="string" value="hex"/>
-        <value type="string" value="vlc"/>
-        <value type="string" value="modem-manager-gui"/>
-        <value type="string" value="TelegramDesktop"/>
-        <value type="string" value="blueman"/>
-      </property>
-      <property name="style" type="uint" value="0"/>
-    </property>
     <property name="plugin-7" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
     </property>
@@ -206,17 +173,6 @@
       </property>
       <property name="style" type="uint" value="0"/>
     </property>
-    <property name="plugin-14" type="string" value="docklike">
-      <property name="items" type="array">
-        <value type="string" value="17824891332.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-19" type="string" value="separator">
-      <property name="items" type="array">
-        <value type="string" value="17824895934.desktop"/>
-      </property>
-      <property name="style" type="uint" value="0"/>
-    </property>
     <property name="plugin-21" type="string" value="separator">
       <property name="items" type="array">
         <value type="string" value="17824897106.desktop"/>
@@ -224,13 +180,6 @@
       <property name="style" type="uint" value="0"/>
     </property>
     <property name="plugin-12" type="string" value="separator">
-      <property name="style" type="uint" value="0"/>
-    </property>
-    <property name="plugin-15" type="string" value="separator">
-      <property name="expand" type="bool" value="false"/>
-      <property name="style" type="uint" value="0"/>
-    </property>
-    <property name="plugin-17" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
     </property>
     <property name="plugin-20" type="string" value="pulseaudio">
@@ -372,15 +321,7 @@
         <property name="windspeed" type="int" value="0"/>
       </property>
     </property>
-    <property name="plugin-16" type="string" value="xkb">
-      <property name="display-name" type="int" value="1"/>
-      <property name="display-type" type="int" value="2"/>
-    </property>
-    <property name="plugin-18" type="string" value="launcher">
-      <property name="items" type="array">
-        <value type="string" value="17975234581.desktop"/>
-      </property>
-    </property>
+    <property name="plugin-14" type="string" value="docklike"/>
   </property>
   <property name="clipman" type="empty">
     <property name="tweaks" type="empty">

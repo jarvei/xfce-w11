@@ -27,10 +27,12 @@ install -m 644 "$REPO/vendor/docklike/libdocklike.so" \
 mkdir -p "$HOME/.local/share/icons" "$PANELDIR"
 install -m 644 "$REPO/config/win11-start.svg" "$HOME/.local/share/icons/win11-start.svg"
 install -m 644 "$REPO/config/docklike-14.rc" "$PANELDIR/docklike-14.rc"
-if [ -d "$REPO/panel/launcher-18" ]; then
-  mkdir -p "$PANELDIR/launcher-18"
-  cp -a "$REPO/panel/launcher-18/." "$PANELDIR/launcher-18/"
-fi
+mkdir -p "$HOME/.config/xfce4-docklike-plugin" "$HOME/.config/gtk-3.0"
+for f in "$HOME/.config/xfce4-docklike-plugin/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"; do
+  if [ -f "$f" ]; then cp -a "$f" "$f.bak-$STAMP"; fi
+done
+install -m 644 "$REPO/config/docklike-gtk.css" "$HOME/.config/xfce4-docklike-plugin/gtk.css"
+install -m 644 "$REPO/config/whisker-gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
 
 # 4) Canales xfconf: panel y escritorio
 python3 "$REPO/scripts/xfconf_import.py" xfce4-panel "$REPO/config/xfce4-panel.xml"
