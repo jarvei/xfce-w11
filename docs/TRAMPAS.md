@@ -65,6 +65,21 @@ Resumen practico para no repetir fallos. Las medidas reales estan en `MEDIDAS.md
 
 - Iconos especiales ocultos con `/desktop-icons/file-icons/`: `show-filesystem`,
   `show-removable`, `show-trash`, `show-home` a `false`. Se aplica en vivo.
+- **`xfdesktop --quit` deja el escritorio sin gestor y el compositor llena la
+  pantalla de estelas**: al cerrar o redimensionar cualquier ventana (Firefox,
+  Vivaldi, Ghostty) quedan copias de la ventana anterior y el escritorio
+  parpadea. No es el tema ni la GPU: falta la ventana de escritorio que xfwm4
+  pinta por debajo. Comprobarlo: `pgrep -x xfdesktop` (vacio = mal) y
+  `xprop -root XFCE_DESKTOP_WINDOW` -> `xwininfo -id 0x... | grep 'Map State'`
+  debe dar `IsViewable`. En xfdesktop 4.20 `_XROOTPMAP_ID` en `0x0` es normal:
+  pinta el fondo en su propia ventana (`_NET_WM_WINDOW_TYPE_DESKTOP`).
+- Para ocultar iconos **no** se mata xfdesktop: se tocan las claves de arriba y
+  `xfdesktop --reload`. Relanzarlo desde una sesion de agente: `xfdesktop &`
+  muere con el scope; usar
+  `systemd-run --user --collect --unit=xfdesktop --setenv=DISPLAY=:0 --setenv=DBUS_SESSION_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS" /usr/bin/xfdesktop`.
+  xfce4-session lo arranca al iniciar sesion (`Client4_Command` en
+  `/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml`), pero eso no
+  arregla una sesion en marcha.
 
 ## Verificacion
 

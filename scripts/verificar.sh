@@ -46,6 +46,17 @@ printf '    iconos escritorio: filesystem=%s removable=%s trash=%s home=%s\n' \
   "$(xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-trash 2>/dev/null || echo '?')" \
   "$(xfconf-query -c xfce4-desktop -p /desktop-icons/file-icons/show-home 2>/dev/null || echo '?')"
 
+if pgrep -x xfdesktop >/dev/null; then
+  VENT="$(xprop -root XFCE_DESKTOP_WINDOW 2>/dev/null | grep -oE '0x[0-9a-f]+' | head -1 || true)"
+  if [ -n "$VENT" ] && xwininfo -id "$VENT" 2>/dev/null | grep -q 'Map State: IsViewable'; then
+    printf '    xfdesktop     pid %s, escritorio %s (IsViewable)\n' "$(pgrep -x xfdesktop | tr '\n' ' ')" "$VENT"
+  else
+    aviso "XFCE_DESKTOP_WINDOW no apunta a una ventana visible: el fondo no se pinta"
+  fi
+else
+  aviso "xfdesktop NO corre: al cerrar o redimensionar ventanas quedan estelas (ver docs/TRAMPAS.md)"
+fi
+
 DOCK="$(id_plugin docklike 1 || true)"
 if [ -n "$DOCK" ] && [ -f "$HOME/.config/xfce4/panel/docklike-$DOCK.rc" ]; then
   printf '    docklike      id=%s rc=%s\n' "$DOCK" "$HOME/.config/xfce4/panel/docklike-$DOCK.rc"
